@@ -1,32 +1,46 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
+// import React from "react";
+import { Routes, Route } from "react-router-dom";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Header from "./components/Header";
+
+// Import all your page components
+import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/LoginPage";
+import ClientDashboard from "./pages/ClientDashboard";
+import ProjectDashboard from "./pages/ProjectDashboard";
+import AddEditClient from "./pages/AddEditClient";
+import AddEditProject from "./pages/AddEditProject";
+import ClientProfileView from "./pages/ClientProfileView";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <Header />
+      <main>
+        <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+
+          {/* Protected Routes - require authentication */}
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<ClientDashboard />} />
+            <Route path="/projects" element={<ProjectDashboard />} />
+            <Route path="/clients/:id" element={<ClientProfileView />} />
+          </Route>
+
+          {/* Admin-only Routes - require 'admin' role */}
+          <Route element={<ProtectedRoute requiredRole="admin" />}>
+            <Route path="/add-client" element={<AddEditClient />} />
+            <Route path="/edit-client/:id" element={<AddEditClient />} />
+            <Route path="/add-project" element={<AddEditProject />} />
+            <Route path="/edit-project/:id" element={<AddEditProject />} />
+          </Route>
+
+          {/* Catch-all route for 404 Not Found pages */}
+          <Route path="*" element={<div>404 - Page Not Found</div>} />
+        </Routes>
+      </main>
     </>
   );
 }
