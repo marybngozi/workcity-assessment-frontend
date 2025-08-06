@@ -3,22 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import api from "../api/axios";
-
-// Define the data shapes
-interface Client {
-  _id: string;
-  name: string;
-  email: string;
-  contactPerson: string;
-}
-
-interface Project {
-  _id: string;
-  name: string;
-  description: string;
-  // This page assumes your API returns the client's ID in the project object
-  client: string;
-}
+import type { Project, Client } from "../types";
 
 const ClientProfileView = () => {
   const { id } = useParams<{ id: string }>(); // Get the client ID from the URL
@@ -35,7 +20,7 @@ const ClientProfileView = () => {
         setClient(clientResponse.data);
 
         // Fetch all projects for this client
-        const projectsResponse = await api.get(`/clients/${id}/projects`);
+        const projectsResponse = await api.get(`/projects/client/${id}/`);
         setProjects(projectsResponse.data);
       } catch (err) {
         console.error("Error fetching client data:", err);
@@ -79,7 +64,7 @@ const ClientProfileView = () => {
           <strong>Contact Person:</strong> {client.contactPerson}
         </p>
         <p className="text-gray-600">
-          <strong>Email:</strong> {client.email}
+          <strong>Email:</strong> {client.contactEmail}
         </p>
       </div>
 
@@ -96,9 +81,7 @@ const ClientProfileView = () => {
                     {project.name}
                   </Link>
                 </h3>
-                <p className="text-gray-500 text-sm mt-1">
-                  {project.description}
-                </p>
+                <p className="text-gray-500 text-sm mt-1">{project.status}</p>
               </li>
             ))}
           </ul>

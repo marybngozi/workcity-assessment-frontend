@@ -5,9 +5,9 @@ import React, {
   useContext,
   type ReactNode,
 } from "react";
-import { jwtDecode } from "jwt-decode";
+// import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import axios from "../api/axios";
 
 // Define the shape of our user data
 interface User {
@@ -20,7 +20,7 @@ interface User {
 interface AuthContextType {
   user: User | null;
   token: string | null;
-  login: (token: string) => void;
+  login: (token: string, user: User) => void;
   logout: () => void;
 }
 
@@ -43,33 +43,36 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   // This will automatically attach the JWT token to every API request
   useEffect(() => {
     if (token) {
-      axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+      axios.defaults.headers.common[
+        "Authorization"
+      ] = `Bearer ${localStorage.getItem("token")}`;
     } else {
       delete axios.defaults.headers.common["Authorization"];
     }
   }, [token]);
 
   // Decode the token and set user data on mount or when token changes
-  useEffect(() => {
-    if (token) {
-      try {
-        const decodedToken = jwtDecode<User>(token);
-        setUser(decodedToken);
-      } catch (error) {
-        console.error("Invalid token:", error);
-        setToken(null);
-        localStorage.removeItem("token");
-        setUser(null);
-        navigate("/login");
-      }
-    } else {
-      setUser(null);
-    }
-  }, [token, navigate]);
+  // useEffect(() => {
+  //   if (token) {
+  //     try {
+  //       const decodedToken = jwtDecode<User>(token);
+  //       setUser(decodedToken);
+  //     } catch (error) {
+  //       console.error("Invalid token:", error);
+  //       setToken(null);
+  //       localStorage.removeItem("token");
+  //       setUser(null);
+  //       navigate("/login");
+  //     }
+  //   } else {
+  //     setUser(null);
+  //   }
+  // }, [token, navigate]);
 
-  const login = (jwtToken: string) => {
+  const login = (jwtToken: string, user: User) => {
     localStorage.setItem("token", jwtToken);
     setToken(jwtToken);
+    setUser(user);
     // Redirect to the dashboard after successful login
     navigate("/dashboard");
   };

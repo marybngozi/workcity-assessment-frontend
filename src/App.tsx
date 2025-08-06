@@ -3,9 +3,10 @@ import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Header from "./components/Header";
 
-// Import all your page components
+// Import all page components
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
+import SignupPage from "./pages/SignupPage";
 import ClientDashboard from "./pages/ClientDashboard";
 import ProjectDashboard from "./pages/ProjectDashboard";
 import AddEditClient from "./pages/AddEditClient";
@@ -21,6 +22,7 @@ function App() {
           {/* Public Routes */}
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
 
           {/* Protected Routes - require authentication */}
           <Route element={<ProtectedRoute />}>

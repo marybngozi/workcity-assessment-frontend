@@ -8,8 +8,7 @@ import { isAxiosError } from "axios";
 // Define the shape of the form data
 interface ClientFormData {
   name: string;
-  email: string;
-  contactPerson: string;
+  contactEmail: string;
 }
 
 const AddEditClient = () => {
@@ -17,8 +16,7 @@ const AddEditClient = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState<ClientFormData>({
     name: "",
-    email: "",
-    contactPerson: "",
+    contactEmail: "",
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,8 +33,7 @@ const AddEditClient = () => {
           const clientData = response.data;
           setFormData({
             name: clientData.name,
-            email: clientData.email,
-            contactPerson: clientData.contactPerson,
+            contactEmail: clientData.contactEmail,
           });
         } catch (err) {
           console.error("Failed to fetch clients:", err);
@@ -113,35 +110,17 @@ const AddEditClient = () => {
 
           <div>
             <label
-              htmlFor="email"
+              htmlFor="contactEmail"
               className="block text-sm font-medium text-gray-700"
             >
               Contact Email
             </label>
             <input
-              id="email"
-              name="email"
+              id="contactEmail"
+              name="contactEmail"
               type="email"
               required
-              value={formData.email}
-              onChange={handleChange}
-              className="block w-full px-3 py-2 mt-1 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="contactPerson"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Contact Person
-            </label>
-            <input
-              id="contactPerson"
-              name="contactPerson"
-              type="text"
-              required
-              value={formData.contactPerson}
+              value={formData.contactEmail}
               onChange={handleChange}
               className="block w-full px-3 py-2 mt-1 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
             />

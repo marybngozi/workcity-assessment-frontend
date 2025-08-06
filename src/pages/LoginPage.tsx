@@ -12,7 +12,7 @@ const LoginPage = () => {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const { login } = useAuth(); // Get the login function from our context
+  const { login } = useAuth();
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -22,19 +22,18 @@ const LoginPage = () => {
     try {
       const response = await api.post("/auth/login", { email, password });
 
-      // Assuming your API returns a token in the response data
-      const token = response.data.token;
+      const { token, ...user } = response.data;
 
       if (token) {
-        login(token); // Call the login function from context
+        login(token, user); // Call the login function from context
       } else {
         setError("Login failed: No token received.");
       }
     } catch (err) {
-      // Display a user-friendly error message
+      console.error(err);
       setError(
         isAxiosError(err) && err.response
-          ? err.response?.data?.message
+          ? err.response?.data?.error
           : "Login failed. Please check your credentials."
       );
     } finally {

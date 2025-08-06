@@ -4,21 +4,14 @@ import { useEffect, useState } from "react";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
-
-// Define the shape of a Client object
-interface Client {
-  _id: string;
-  name: string;
-  email: string;
-  contactPerson: string;
-}
+import { type Client } from "../types";
 
 const ClientDashboard = () => {
   const [clients, setClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const { user } = useAuth(); // We'll use this to conditionally show buttons
+  const { user } = useAuth();
 
   useEffect(() => {
     const fetchClients = async () => {
@@ -107,7 +100,7 @@ const ClientDashboard = () => {
                     </Link>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {client.email}
+                    {client.contactEmail}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     {client.contactPerson}

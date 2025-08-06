@@ -4,14 +4,7 @@ import { useEffect, useState } from "react";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router-dom";
-
-// Define the shape of a Project object
-interface Project {
-  _id: string;
-  name: string;
-  description: string;
-  client: string; // This will be the client's name or ID
-}
+import { type Project } from "../types";
 
 const ProjectDashboard = () => {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -80,7 +73,7 @@ const ProjectDashboard = () => {
                   scope="col"
                   className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                 >
-                  Description
+                  Status
                 </th>
                 <th
                   scope="col"
@@ -89,6 +82,7 @@ const ProjectDashboard = () => {
                   Client
                 </th>
                 <th scope="col" className="relative px-6 py-3">
+                  Actions
                   <span className="sr-only">Actions</span>
                 </th>
               </tr>
@@ -100,10 +94,10 @@ const ProjectDashboard = () => {
                     {project.name}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {project.description}
+                    {project.status}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {project.client}
+                    {project.client.name}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                     {user?.role === "admin" && (

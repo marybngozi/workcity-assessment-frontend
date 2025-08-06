@@ -4,18 +4,13 @@ import React, { useEffect, useState, type FormEvent } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import { isAxiosError } from "axios";
+import type { Client } from "../types";
 
 // Define the shape of the form data
 interface ProjectFormData {
   name: string;
-  description: string;
   client: string;
-}
-
-// Define the shape of a Client for the dropdown
-interface Client {
-  _id: string;
-  name: string;
+  status: string;
 }
 
 const AddEditProject = () => {
@@ -23,8 +18,8 @@ const AddEditProject = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState<ProjectFormData>({
     name: "",
-    description: "",
     client: "",
+    status: "pending",
   });
   const [clients, setClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(false);
@@ -52,8 +47,8 @@ const AddEditProject = () => {
         const projectData = response.data;
         setFormData({
           name: projectData.name,
-          description: projectData.description,
-          client: projectData.client, // Assuming the backend returns the client ID
+          client: projectData.client,
+          status: projectData.status,
         });
       } catch (err) {
         console.error("Failed to fetch project data:", err);
@@ -135,24 +130,6 @@ const AddEditProject = () => {
 
           <div>
             <label
-              htmlFor="description"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Description
-            </label>
-            <textarea
-              id="description"
-              name="description"
-              required
-              rows={4}
-              value={formData.description}
-              onChange={handleChange}
-              className="block w-full px-3 py-2 mt-1 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            />
-          </div>
-
-          <div>
-            <label
               htmlFor="client"
               className="block text-sm font-medium text-gray-700"
             >
@@ -170,6 +147,30 @@ const AddEditProject = () => {
               {clients.map((client) => (
                 <option key={client._id} value={client._id}>
                   {client.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="status"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Client
+            </label>
+            <select
+              id="status"
+              name="status"
+              required
+              value={formData.status}
+              onChange={handleChange}
+              className="block w-full px-3 py-2 mt-1 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            >
+              <option value="">Select a status...</option>
+              {["pending", "in-progress", "completed"].map((stat) => (
+                <option key={stat} value={stat}>
+                  {stat}
                 </option>
               ))}
             </select>
